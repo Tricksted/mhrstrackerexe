@@ -29,7 +29,7 @@
       "sw.js",
       "icon.png",
       "app-icons/**/*",
-      "assets/**/*",
+      "assets/**/*"
     ],
     "directories": {
       "output": "dist"
