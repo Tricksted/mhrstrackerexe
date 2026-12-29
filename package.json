@@ -1,0 +1,45 @@
+{
+  "name": "hunters-log-desktop",
+  "version": "1.0.0",
+  "description": "Monster Hunter Rise/Sunbreak Hunter's Log",
+  "main": "main.cjs",
+  "author": "Hunter's Log",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build:win": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.hunterslog.desktop",
+    "productName": "Monster Hunter Hunter's Log",
+    "asar": true,
+    "files": [
+      "main.cjs",
+      "index.html",
+      "app.js",
+      "manifest.webmanifest",
+      "sw.js",
+      "icon.svg",
+      "app-icons/**/*",
+      "assets/**/*",
+      "background/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Hunters-Log-Portable-${version}.${ext}"
+    }
+  }
+}

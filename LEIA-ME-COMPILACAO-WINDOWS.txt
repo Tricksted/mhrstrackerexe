@@ -1,0 +1,27 @@
+HUNTER'S LOG — COMPILAÇÃO WINDOWS PORTÁTIL
+
+Este pacote prepara o projeto para o GitHub Actions gerar um EXE portátil.
+Não é necessário instalar Node.js, Electron ou qualquer ferramenta no seu computador.
+
+COMO GERAR O EXE
+1. Extraia este ZIP.
+2. Envie o conteúdo da pasta mhrstracker-main para a raiz do seu repositório GitHub.
+   Inclua também a pasta oculta .github.
+3. Faça commit das alterações na branch main ou master.
+4. No GitHub, abra a aba Actions.
+5. Selecione "Build Windows portable EXE".
+6. Clique em "Run workflow" se a execução não iniciar automaticamente.
+7. Aguarde a execução ficar verde.
+8. Abra a execução concluída e baixe o artefato:
+   Hunters-Log-Windows-Portable
+
+Dentro do artefato estará o arquivo Hunters-Log-Portable-1.0.0.exe.
+
+OBSERVAÇÕES
+- O EXE é portátil, sem instalador.
+- A compilação é feita em um runner Windows hospedado pelo GitHub.
+- O primeiro início pode demorar alguns segundos.
+- O Windows SmartScreen pode exibir um aviso porque o EXE não tem assinatura digital.
+- Os dados do EXE ficam separados dos dados salvos no navegador.
+  Exporte o backup JSON no app web e importe-o no app Windows, se quiser migrar os registros.
+- O app carrega os arquivos localmente; a versão desktop não depende do GitHub Pages para abrir.
