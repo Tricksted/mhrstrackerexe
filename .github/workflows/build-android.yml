@@ -14,7 +14,6 @@ on:
       - "icon.png"
       - "app-icons/**"
       - "assets/**"
-      - "background/**"
       - "package.json"
       - "capacitor.config.json"
       - ".github/workflows/build-android.yml"
@@ -45,7 +44,7 @@ jobs:
         run: |
           mkdir -p www
           cp index.html app.js manifest.webmanifest sw.js icon.png www/
-          cp -r app-icons assets background www/
+          cp -r app-icons assets www/
 
       - name: Adicionar plataforma Android
         run: npx cap add android
