@@ -105,23 +105,35 @@ document.addEventListener("click",e=>{
 $("export").onclick=async()=>{
   const json=JSON.stringify(data,null,2);
   const nome="sunbreak-hunter-log-backup.json";
-  const arquivo=new File([json],nome,{type:"application/json"});
+
+  const plugins=window.HunterBackupPlugins;
+  const capacitor=window.Capacitor;
 
   if(
-    window.Capacitor?.getPlatform?.()==="android" &&
-    navigator.canShare &&
-    navigator.canShare({files:[arquivo]})
+    capacitor?.getPlatform?.()==="android" &&
+    plugins?.Filesystem &&
+    plugins?.Share
   ){
     try{
-      await navigator.share({
-        files:[arquivo],
-        title:"Backup Hunter's Log"
+      const arquivo=await plugins.Filesystem.writeFile({
+        path:nome,
+        data:json,
+        directory:plugins.Directory.Cache,
+        encoding:plugins.Encoding.UTF8
       });
+
+      await plugins.Share.share({
+        title:"Backup Hunter's Log",
+        text:"Backup dos registros de Monster Hunter Rise/Sunbreak",
+        url:arquivo.uri,
+        dialogTitle:"Salvar backup"
+      });
+
     }catch(e){
-      if(e.name!=="AbortError"){
-        alert("Não foi possível compartilhar o backup.");
-      }
+      console.error("Erro ao exportar backup:",e);
+      alert("Não foi possível exportar o backup.");
     }
+
     return;
   }
 
