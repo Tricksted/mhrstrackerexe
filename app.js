@@ -102,33 +102,39 @@ document.addEventListener("click",e=>{
     data.hunts.splice(Number(h.dataset.delHunt),1);
     save();
   }
-$("export").onclick=()=>{
-  let b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  let u=URL.createObjectURL(b);
-  let a=document.createElement("a");
+$("export").onclick=async()=>{
+  const json=JSON.stringify(data,null,2);
+  const nome="sunbreak-hunter-log-backup.json";
+  const arquivo=new File([json],nome,{type:"application/json"});
 
-  a.href=u;
-  a.download="sunbreak-hunter-log-backup.json";
+  if(
+    window.Capacitor?.getPlatform?.()==="android" &&
+    navigator.canShare &&
+    navigator.canShare({files:[arquivo]})
+  ){
+    try{
+      await navigator.share({
+        files:[arquivo],
+        title:"Backup Hunter's Log"
+      });
+    }catch(e){
+      if(e.name!=="AbortError"){
+        alert("Não foi possível compartilhar o backup.");
+      }
+    }
+    return;
+  }
 
+  const blob=new Blob([json],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+
+  a.href=url;
+  a.download=nome;
   document.body.appendChild(a);
   a.click();
   a.remove();
 
-  setTimeout(()=>URL.revokeObjectURL(u),3000);
-};$("importFile").addEventListener("change",async e=>{
-  let f=e.target.files[0];
-  if(!f)return;
-  try{
-    let d=JSON.parse(await f.text());
-    if(!Array.isArray(d.hunts))throw Error();
-    if(confirm("Substituir os dados atuais pelo backup?")){
-      data={hunts:d.hunts};
-      save();
-      alert("Backup importado.");
-    }
-  }catch{
-    alert("Backup inválido.");
-  }
-  e.target.value="";
-});
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
 if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));render();
