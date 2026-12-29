@@ -30,7 +30,6 @@
       "icon.png",
       "app-icons/**/*",
       "assets/**/*",
-      "background/**/*"
     ],
     "directories": {
       "output": "dist"
