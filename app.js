@@ -102,8 +102,20 @@ document.addEventListener("click",e=>{
     data.hunts.splice(Number(h.dataset.delHunt),1);
     save();
   }
-});$("export").onclick=()=>{let b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="sunbreak-hunter-log-backup.json";a.click();URL.revokeObjectURL(u)};
-$("importFile").addEventListener("change",async e=>{
+$("export").onclick=()=>{
+  let b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  let u=URL.createObjectURL(b);
+  let a=document.createElement("a");
+
+  a.href=u;
+  a.download="sunbreak-hunter-log-backup.json";
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(u),3000);
+};$("importFile").addEventListener("change",async e=>{
   let f=e.target.files[0];
   if(!f)return;
   try{
