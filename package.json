@@ -27,7 +27,7 @@
       "app.js",
       "manifest.webmanifest",
       "sw.js",
-      "icon.svg",
+      "icon.png",
       "app-icons/**/*",
       "assets/**/*",
       "background/**/*"
