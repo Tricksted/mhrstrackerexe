@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@capacitor/core": "^7.4.3",
-    "@capacitor/android": "^7.4.3"
+    "@capacitor/android": "^7.4.3",
     "@capacitor/filesystem": "^7.4.3",
     "@capacitor/share": "^7.4.3"
   },
