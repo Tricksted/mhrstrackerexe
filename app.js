@@ -103,5 +103,20 @@ document.addEventListener("click",e=>{
     save();
   }
 });$("export").onclick=()=>{let b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="sunbreak-hunter-log-backup.json";a.click();URL.revokeObjectURL(u)};
-$("importFile").addEventListener("change",async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.hunts)||!Array.isArray(d.goals))throw Error();if(confirm("Substituir os dados atuais pelo backup?")){data=d;save();alert("Backup importado.")}}catch{alert("Backup inválido.")}e.target.value=""});
+$("importFile").addEventListener("change",async e=>{
+  let f=e.target.files[0];
+  if(!f)return;
+  try{
+    let d=JSON.parse(await f.text());
+    if(!Array.isArray(d.hunts))throw Error();
+    if(confirm("Substituir os dados atuais pelo backup?")){
+      data={hunts:d.hunts};
+      save();
+      alert("Backup importado.");
+    }
+  }catch{
+    alert("Backup inválido.");
+  }
+  e.target.value="";
+});
 if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));render();
