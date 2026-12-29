@@ -76,8 +76,11 @@ const MONSTERS=[{"id": 1, "name": "Great Izuchi", "icon": "assets/monsters/01_gr
                 {"id": 76, "name": "Risen Shagaru Magala", "icon": "assets/monsters/76_risenshagarumagala.webp", "type": "Elder Dragon", "kind": "DLC", "game": "SUNBREAK"}, 
                 {"id": 77, "name": "Amatsu", "icon": "assets/monsters/77_amatsu.webp", "type": "Elder Dragon", "kind": "DLC", "game": "SUNBREAK"}];
 const KEY="sunbreak-hunter-log-v2", $=id=>document.getElementById(id);
-let data={hunts:[],goals:[]},rank="HR",selected=null;
-try{let d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.hunts)&&Array.isArray(d.goals))data=d}catch{}
+let data={hunts:[]},rank="HR",selected=null;
+try{
+  let d=JSON.parse(localStorage.getItem(KEY));
+  if(d&&Array.isArray(d.hunts))data={hunts:d.hunts};
+}catch{}
 let now=new Date();$("date").value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
