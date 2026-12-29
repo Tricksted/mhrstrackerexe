@@ -1,14 +1,19 @@
 {
   "name": "hunters-log-desktop",
   "version": "1.0.0",
-  "description": "Monster Hunter Rise/Sunbreak Hunter's Log",
+  "description": "MHRS Hunter's Log",
   "main": "main.cjs",
   "author": "Hunter's Log",
   "license": "UNLICENSED",
   "scripts": {
     "build:win": "electron-builder --win portable"
   },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/android": "^7.4.3"
+  },
   "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
     "electron": "^35.0.0",
     "electron-builder": "^26.0.12"
   },
