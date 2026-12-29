@@ -96,7 +96,12 @@ $("searchMonster").addEventListener("input",drawPicker);$("kindFilter").addEvent
 $("monsterPicker").addEventListener("click",e=>{let b=e.target.closest("[data-monster]");if(!b)return;selected=Number(b.dataset.monster);let m=MONSTERS.find(x=>x.id===selected);$("selectedMonster").textContent="Selecionado: "+m.name+" · "+m.game;if(m.game==="SUNBREAK"){rank="MR";$("selectedMonster").textContent+=" · Ranque Mestre obrigatório";}document.querySelectorAll("[data-rank]").forEach(x=>{x.disabled=m.game==="SUNBREAK"&&x.dataset.rank==="HR";x.classList.toggle("active",x.dataset.rank===rank);});drawPicker()});
 document.querySelectorAll("[data-rank]").forEach(b=>b.addEventListener("click",()=>{if(selected&&MONSTERS.find(x=>x.id===selected).game==="SUNBREAK"&&b.dataset.rank==="HR")return;rank=b.dataset.rank;document.querySelectorAll("[data-rank]").forEach(x=>x.classList.toggle("active",x===b))}));
 $("huntForm").addEventListener("submit",e=>{e.preventDefault();let m=MONSTERS.find(x=>x.id===selected),q=Number($("quantity").value);if(!m||!Number.isInteger(q)||q<1){alert("Selecione um monstro e uma quantidade válida.");return}const finalRank=m.game==="SUNBREAK"?"MR":rank;data.hunts.unshift({monster:m.name,quantity:q,rank:finalRank,date:$("date").value,weapon:$("weapon").value,notes:$("notes").value.trim()});$("quantity").value=1;$("notes").value="";save()});
-document.addEventListener("click",e=>{let h=e.target.dataset.delHunt,g=e.target.dataset.delGoal;if(h!==undefined&&confirm("Excluir este registro?")){data.hunts.splice(Number(h),1);save()}if(g!==undefined&&confirm("Excluir esta meta?")){data.goals.splice(Number(g),1);save()}});
-$("export").onclick=()=>{let b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="sunbreak-hunter-log-backup.json";a.click();URL.revokeObjectURL(u)};
+document.addEventListener("click",e=>{
+  let h=e.target.closest("[data-del-hunt]");
+  if(h&&confirm("Excluir este registro?")){
+    data.hunts.splice(Number(h.dataset.delHunt),1);
+    save();
+  }
+});$("export").onclick=()=>{let b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="sunbreak-hunter-log-backup.json";a.click();URL.revokeObjectURL(u)};
 $("importFile").addEventListener("change",async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.hunts)||!Array.isArray(d.goals))throw Error();if(confirm("Substituir os dados atuais pelo backup?")){data=d;save();alert("Backup importado.")}}catch{alert("Backup inválido.")}e.target.value=""});
 if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));render();
