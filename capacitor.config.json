@@ -1,6 +1,5 @@
 {
   "appId": "com.hunterslog.app",
-  "appName": "Monster Hunter Hunter's Log",
-  "webDir": ".",
-  "bundledWebRuntime": false
+  "appName": "MHRS Hunter's Log",
+  "webDir": "www"
 }
