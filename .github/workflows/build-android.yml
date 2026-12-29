@@ -45,6 +45,7 @@ jobs:
           mkdir -p www
           cp index.html app.js manifest.webmanifest sw.js icon.png www/
           cp -r app-icons assets www/
+          npx esbuild capacitor-bridge.js --bundle --format=iife --outfile=www/capacitor-bridge.js
 
       - name: Adicionar plataforma Android
         run: npx cap add android
